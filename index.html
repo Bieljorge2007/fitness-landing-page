@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fitness | Nutrição para quem treina</title>
+  <meta name="description" content="Artigos, receitas e dicas de nutrição para quem treina e quer emagrecer com saúde. Projeto da turma do 1º ano de Nutrição.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #14302b;
+      --aqua: #1f9d8a;
+      --mint: #e8f4f0;
+      --tang: #f47b3e;
+      --white: #fff;
+      --line: #d5e6e0;
+      --head: "Sora", "Trebuchet MS", sans-serif;
+      --body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--white); line-height: 1.65; font-size: 1.05rem; }
+    img, svg { max-width: 100%; display: block; }
+    :focus-visible { outline: 3px solid var(--tang); outline-offset: 3px; }
+    .wrap { width: min(1040px, 100% - 2rem); margin-inline: auto; }
+    h1, h2, h3 { font-family: var(--head); line-height: 1.15; margin: 0 0 .6em; }
+    h2 { font-size: clamp(1.6rem, 5vw, 2.3rem); }
+    section { padding: 3.5rem 0; }
+    .lead { max-width: 38em; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); }
+    .bar { display: flex; align-items: center; justify-content: space-between; min-height: 62px; }
+    .logo { display: flex; align-items: center; gap: .5rem; font-family: var(--head); font-weight: 800; font-size: 1.3rem; text-decoration: none; color: var(--ink); }
+    .logo img { height: 40px; width: auto; }
+    .menu-btn { background: none; border: 2px solid var(--ink); border-radius: 10px; padding: .35rem .8rem; font: inherit; font-weight: 700; cursor: pointer; }
+    nav { display: none; position: absolute; top: 62px; left: 0; right: 0; background: var(--white); border-bottom: 1px solid var(--line); }
+    nav.open { display: block; }
+    nav ul { list-style: none; margin: 0; padding: .5rem 1rem 1rem; }
+    nav a { display: block; padding: .7rem 0; text-decoration: none; color: var(--ink); font-weight: 600; }
+    nav a:hover { color: var(--aqua); }
+
+    .btn { display: inline-block; background: var(--tang); color: var(--white); padding: .9rem 1.7rem; border-radius: 999px; font: 700 1rem var(--body); text-decoration: none; border: 0; cursor: pointer; }
+    .btn:hover { filter: brightness(.95); }
+    .btn.alt { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+
+    /* Hero */
+    .hero { background: var(--mint); padding-top: 2.5rem; }
+    .hero .wrap { display: grid; gap: 2rem; align-items: center; }
+    .hero h1 { font-size: clamp(2.2rem, 9vw, 4rem); font-weight: 800; letter-spacing: -.02em; }
+    .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
+    .rings { width: min(70%, 300px); margin-inline: auto; }
+
+    /* Cards (artigos e receitas) */
+    .cards { display: grid; gap: 1rem; margin-top: 1.5rem; }
+    details { background: var(--white); border: 2px solid var(--line); border-radius: 16px; padding: 1rem 1.2rem; }
+    details[open] { border-color: var(--aqua); }
+    summary { cursor: pointer; font-family: var(--head); font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    summary::after { content: "+"; color: var(--aqua); font-size: 1.4rem; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    summary small { display: block; font: 600 .85rem var(--body); color: var(--aqua); }
+    details ul, details ol { padding-left: 1.2rem; margin: .6rem 0 0; }
+    details p { margin: .8rem 0 0; }
+
+    /* Tabela */
+    .alt-bg { background: var(--mint); }
+    .table-box { margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 16px; overflow: hidden; }
+    thead { display: none; }
+    tr { display: block; padding: .9rem 1rem; border-bottom: 1px solid var(--line); }
+    td { display: block; }
+    td::before { content: attr(data-label) ": "; font-weight: 700; color: var(--aqua); }
+    td:first-child { font: 700 1.05rem var(--head); }
+    td:first-child::before { content: ""; }
+    .note { font-size: .92rem; margin-top: 1rem; }
+
+    /* Formulário */
+    form { display: grid; gap: 1rem; background: var(--white); border: 2px solid var(--line); border-radius: 16px; padding: 1.4rem; margin-top: 1.5rem; max-width: 640px; }
+    label { display: grid; gap: .3rem; font-weight: 700; }
+    input, select, textarea { font: inherit; padding: .75rem .9rem; border: 2px solid var(--line); border-radius: 12px; width: 100%; background: var(--white); color: var(--ink); }
+    [aria-invalid="true"] { border-color: #c0392b; }
+    .err { color: #c0392b; font-size: .9rem; min-height: 1.2em; font-weight: 600; }
+    #status { margin: 0; font-weight: 700; }
+
+    footer { background: var(--ink); color: #e8f4f0; padding: 2rem 0; font-size: .95rem; }
+    footer .wrap { display: grid; gap: 1rem; }
+    footer p { margin: 0; }
+
+    @media (min-width: 760px) {
+      section { padding: 5rem 0; }
+      .menu-btn { display: none; }
+      nav { display: block; position: static; border: 0; background: none; }
+      nav ul { display: flex; gap: 1.6rem; padding: 0; }
+      nav a { padding: 0; }
+      .hero .wrap { grid-template-columns: 1.2fr .8fr; gap: 3rem; }
+      .rings { width: 100%; }
+      .cards { grid-template-columns: repeat(2, 1fr); align-items: start; }
+      thead { display: table-header-group; background: var(--ink); color: var(--white); text-align: left; }
+      th, td { padding: .85rem 1rem; vertical-align: top; }
+      tr { display: table-row; padding: 0; }
+      td { display: table-cell; }
+      td::before { content: none; }
+      footer .wrap { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap bar">
+      <a href="#inicio" class="logo" aria-label="Fitness, início">
+        <!-- Coloque o arquivo da logo do cliente como "logo.png" na mesma pasta -->
+        <img src="logo.png" alt="" hidden onload="this.hidden=false;this.nextElementSibling.hidden=true">
+        <span>Fitness</span>
+      </a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#artigos">Artigos e receitas</a></li>
+          <li><a href="#nutrientes">Nutrientes</a></li>
+          <li><a href="#contato">Dúvidas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div>
+          <h1>Nutrição que acompanha o seu treino.</h1>
+          <p class="lead">Artigos, receitas e orientações simples, feitos por estudantes de Nutrição, para quem treina e quer emagrecer com saúde, sem dieta da moda.</p>
+          <div class="actions">
+            <a class="btn" href="#artigos">Ver receitas e artigos</a>
+            <a class="btn alt" href="#contato">Tirar uma dúvida</a>
+          </div>
+        </div>
+        <svg class="rings" viewBox="0 0 200 200" role="img" aria-label="Anéis de progresso, símbolo de metas de treino e alimentação">
+          <g fill="none" stroke-width="16" stroke-linecap="round" transform="rotate(-90 100 100)">
+            <circle cx="100" cy="100" r="86" stroke="#fff"/>
+            <circle cx="100" cy="100" r="86" stroke="#f47b3e" stroke-dasharray="400 541"/>
+            <circle cx="100" cy="100" r="60" stroke="#fff"/>
+            <circle cx="100" cy="100" r="60" stroke="#1f9d8a" stroke-dasharray="290 377"/>
+            <circle cx="100" cy="100" r="34" stroke="#fff"/>
+            <circle cx="100" cy="100" r="34" stroke="#14302b" stroke-dasharray="150 214"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="artigos">
+      <div class="wrap">
+        <h2>Artigos e receitas</h2>
+        <p class="lead">Toque em um título para ler.</p>
+        <div class="cards">
+          <details>
+            <summary><span><small>Artigo</small>O que comer antes do treino</span></summary>
+            <p>Uma refeição leve, com carboidrato e pouca gordura, costuma cair bem de 1 a 2 horas antes. Ela dá energia sem pesar no estômago.</p>
+            <ul><li>Banana com aveia</li><li>Pão integral com ovo</li><li>Iogurte com fruta</li></ul>
+          </details>
+          <details>
+            <summary><span><small>Artigo</small>Proteína no dia a dia</span></summary>
+            <p>A proteína ajuda na recuperação dos músculos e aumenta a saciedade. Distribuí-la ao longo das refeições costuma ser mais fácil do que concentrá-la em uma só.</p>
+            <ul><li>Ovos, frango, peixes e carnes magras</li><li>Feijão, lentilha e grão-de-bico</li><li>Leite, iogurte e queijos</li></ul>
+          </details>
+          <details>
+            <summary><span><small>Receita</small>Overnight oats de banana</span></summary>
+            <ol>
+              <li>Misture 3 colheres de sopa de aveia, 1/2 xícara de leite ou iogurte e 1/2 banana amassada.</li>
+              <li>Leve à geladeira de um dia para o outro.</li>
+              <li>Na hora de comer, finalize com canela e fruta picada.</li>
+            </ol>
+          </details>
+          <details>
+            <summary><span><small>Receita</small>Omelete de forno com legumes</span></summary>
+            <ol>
+              <li>Bata 3 ovos com sal e pimenta.</li>
+              <li>Misture legumes picados, como tomate, abobrinha e cenoura ralada.</li>
+              <li>Asse em forma untada por cerca de 20 minutos, até firmar.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt-bg" id="nutrientes">
+      <div class="wrap">
+        <h2>Tabela educativa de nutrientes</h2>
+        <p class="lead">O que cada nutriente faz no corpo e onde encontrá-lo.</p>
+        <div class="table-box">
+          <table>
+            <thead><tr><th scope="col">Nutriente</th><th scope="col">Para que serve</th><th scope="col">Boas fontes</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Nutriente">Proteínas</td><td data-label="Para que serve">Construção e recuperação dos músculos</td><td data-label="Boas fontes">Ovos, carnes, feijão, leite, tofu</td></tr>
+              <tr><td data-label="Nutriente">Carboidratos</td><td data-label="Para que serve">Principal fonte de energia para o treino</td><td data-label="Boas fontes">Arroz, batata, aveia, frutas, pão integral</td></tr>
+              <tr><td data-label="Nutriente">Gorduras boas</td><td data-label="Para que serve">Absorção de vitaminas e saúde do coração</td><td data-label="Boas fontes">Azeite, abacate, castanhas, peixes</td></tr>
+              <tr><td data-label="Nutriente">Fibras</td><td data-label="Para que serve">Saciedade e saúde do intestino</td><td data-label="Boas fontes">Verduras, frutas com casca, aveia, leguminosas</td></tr>
+              <tr><td data-label="Nutriente">Cálcio</td><td data-label="Para que serve">Ossos fortes e contração muscular</td><td data-label="Boas fontes">Leite, iogurte, queijos, couve</td></tr>
+              <tr><td data-label="Nutriente">Ferro</td><td data-label="Para que serve">Transporte de oxigênio no sangue</td><td data-label="Boas fontes">Carnes, feijão, lentilha, folhas escuras</td></tr>
+              <tr><td data-label="Nutriente">Água</td><td data-label="Para que serve">Regula a temperatura e ajuda no desempenho</td><td data-label="Boas fontes">Água, chás sem açúcar, frutas</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Conteúdo educativo. Ele não substitui a consulta com um nutricionista, que monta um plano para a sua necessidade.</p>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="wrap">
+        <h2>Dúvidas e sugestões</h2>
+        <p class="lead">Quer saber mais sobre algum assunto ou sugerir um tema? Escreva para a gente.</p>
+        <form id="form" novalidate>
+          <label for="nome">Nome
+            <input id="nome" type="text" autocomplete="name" required>
+            <span class="err" id="err-nome"></span>
+          </label>
+          <label for="email">E-mail
+            <input id="email" type="email" autocomplete="email" required>
+            <span class="err" id="err-email"></span>
+          </label>
+          <label for="tipo">Assunto
+            <select id="tipo"><option>Dúvida</option><option>Sugestão de tema</option></select>
+          </label>
+          <label for="msg">Mensagem
+            <textarea id="msg" rows="4" required></textarea>
+            <span class="err" id="err-msg"></span>
+          </label>
+          <button class="btn" type="submit">Enviar mensagem</button>
+          <p id="status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Fitness</strong><br>Projeto da turma do 1º ano de Nutrição<br>Cliente: Lavínia</p>
+      <p>Desenvolvido pela equipe de DS<br>Gabriel Jorge e Diego</p>
+    </div>
+  </footer>
+
+  <script>
+    // Número que recebe as mensagens do formulário (DDI + DDD + número, só dígitos)
+    const WHATSAPP = "5514996550937";
+
+    const btn = document.querySelector(".menu-btn");
+    const menu = document.getElementById("menu");
+    btn.addEventListener("click", () => {
+      btn.setAttribute("aria-expanded", menu.classList.toggle("open"));
+    });
+    menu.addEventListener("click", (e) => {
+      if (e.target.tagName === "A") {
+        menu.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    const form = document.getElementById("form");
+    const rules = {
+      nome: (v) => v.trim().length >= 3 ? "" : "Digite seu nome.",
+      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Digite um e-mail válido, como nome@email.com.",
+      msg: (v) => v.trim().length >= 10 ? "" : "Escreva ao menos 10 caracteres."
+    };
+    function check(id) {
+      const field = document.getElementById(id);
+      const message = rules[id](field.value);
+      document.getElementById("err-" + id).textContent = message;
+      field.setAttribute("aria-invalid", message ? "true" : "false");
+      return !message;
+    }
+    Object.keys(rules).forEach((id) => document.getElementById(id).addEventListener("blur", () => check(id)));
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const status = document.getElementById("status");
+      if (!Object.keys(rules).map(check).every(Boolean)) {
+        status.textContent = "Corrija os campos destacados e envie de novo.";
+        return;
+      }
+      const text = `${tipo.value} pelo site Fitness\nNome: ${nome.value.trim()}\nE-mail: ${email.value.trim()}\n${msg.value.trim()}`;
+      status.textContent = "Abrindo o WhatsApp para enviar sua mensagem…";
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      form.reset();
+    });
+  </script>
+</body>
+</html>
